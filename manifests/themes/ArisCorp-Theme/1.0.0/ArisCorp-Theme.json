@@ -1,0 +1,738 @@
+{
+  "__TCA:ExportVersion": "3.2.34.0",
+  "__TCA:ExportedAt": "2026-04-12T15:15:08.8352406Z",
+  "themeId": 0,
+  "name": "ArisCorp-Theme",
+  "titlePrefix": "ArisCorp Hosting - ",
+  "titlePostfix": " Powered by Cyberca.de",
+  "isDefault": true,
+  "isEnabled": true,
+  "lightPalette": {
+    "consoleBackground": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "consoleForeground": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "consoleCursor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "consoleSelection": {
+      "r": 173,
+      "g": 214,
+      "b": 255,
+      "a": 255
+    },
+    "consoleBlack": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "consoleRed": {
+      "r": 205,
+      "g": 49,
+      "b": 49,
+      "a": 255
+    },
+    "consoleGreen": {
+      "r": 20,
+      "g": 206,
+      "b": 20,
+      "a": 255
+    },
+    "consoleYellow": {
+      "r": 181,
+      "g": 186,
+      "b": 0,
+      "a": 255
+    },
+    "consoleBlue": {
+      "r": 4,
+      "g": 81,
+      "b": 165,
+      "a": 255
+    },
+    "consoleMagenta": {
+      "r": 188,
+      "g": 5,
+      "b": 188,
+      "a": 255
+    },
+    "consoleCyan": {
+      "r": 5,
+      "g": 152,
+      "b": 188,
+      "a": 255
+    },
+    "consoleWhite": {
+      "r": 85,
+      "g": 85,
+      "b": 85,
+      "a": 255
+    },
+    "black": {
+      "r": 20,
+      "g": 20,
+      "b": 25,
+      "a": 255
+    },
+    "white": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "primary": {
+      "r": 1,
+      "g": 165,
+      "b": 223,
+      "a": 255
+    },
+    "primaryContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "secondary": {
+      "r": 196,
+      "g": 196,
+      "b": 196,
+      "a": 255
+    },
+    "secondaryContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "tertiary": {
+      "r": 3,
+      "g": 85,
+      "b": 202,
+      "a": 255
+    },
+    "tertiaryContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "info": {
+      "r": 50,
+      "g": 153,
+      "b": 255,
+      "a": 255
+    },
+    "infoContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "success": {
+      "r": 11,
+      "g": 186,
+      "b": 131,
+      "a": 255
+    },
+    "successContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "warning": {
+      "r": 220,
+      "g": 162,
+      "b": 38,
+      "a": 255
+    },
+    "warningContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "error": {
+      "r": 220,
+      "g": 38,
+      "b": 38,
+      "a": 255
+    },
+    "errorContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "dark": {
+      "r": 50,
+      "g": 50,
+      "b": 58,
+      "a": 255
+    },
+    "darkContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "textPrimary": {
+      "r": 230,
+      "g": 230,
+      "b": 230,
+      "a": 255
+    },
+    "textSecondary": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 140
+    },
+    "textDisabled": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 60
+    },
+    "actionDefault": {
+      "r": 180,
+      "g": 180,
+      "b": 185,
+      "a": 255
+    },
+    "actionDisabled": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 66
+    },
+    "actionDisabledBackground": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "background": {
+      "r": 35,
+      "g": 35,
+      "b": 40,
+      "a": 255
+    },
+    "backgroundGray": {
+      "r": 40,
+      "g": 40,
+      "b": 46,
+      "a": 255
+    },
+    "surface": {
+      "r": 45,
+      "g": 45,
+      "b": 52,
+      "a": 255
+    },
+    "drawerBackground": {
+      "r": 30,
+      "g": 30,
+      "b": 35,
+      "a": 255
+    },
+    "drawerText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 140
+    },
+    "drawerIcon": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 140
+    },
+    "appbarBackground": {
+      "r": 30,
+      "g": 30,
+      "b": 35,
+      "a": 255
+    },
+    "appbarText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 200
+    },
+    "linesDefault": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 35
+    },
+    "linesInputs": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 85
+    },
+    "tableLines": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 35
+    },
+    "tableStriped": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 8
+    },
+    "tableHover": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 12
+    },
+    "divider": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 35
+    },
+    "dividerLight": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 18
+    },
+    "skeleton": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "primaryDarken": "rgb(1,134,183)",
+    "primaryLighten": "rgb(11,189,254)",
+    "secondaryDarken": "rgb(160,160,160)",
+    "secondaryLighten": "rgb(220,220,220)",
+    "tertiaryDarken": "rgb(2,68,161)",
+    "tertiaryLighten": "rgb(4,103,241)",
+    "infoDarken": "rgb(10,133,255)",
+    "infoLighten": "rgb(92,173,255)",
+    "successDarken": "rgb(9,154,108)",
+    "successLighten": "rgb(13,222,156)",
+    "warningDarken": "rgb(193,142,31)",
+    "warningLighten": "rgb(225,176,71)",
+    "errorDarken": "rgb(193,31,31)",
+    "errorLighten": "rgb(225,71,71)",
+    "darkDarken": "rgb(35,35,42)",
+    "darkLighten": "rgb(70,70,80)",
+    "borderOpacity": 1,
+    "hoverOpacity": 0.08,
+    "rippleOpacity": 0.12,
+    "rippleOpacitySecondary": 0.24,
+    "grayDefault": "#6E6E6E",
+    "grayLight": "#8E8E8E",
+    "grayLighter": "#AEAEAE",
+    "grayDark": "#4E4E4E",
+    "grayDarker": "#3E3E3E",
+    "overlayDark": "rgba(20,20,25,0.6)",
+    "overlayLight": "rgba(60,60,70,0.5)"
+  },
+  "darkPalette": {
+    "black": {
+      "r": 39,
+      "g": 39,
+      "b": 47,
+      "a": 255
+    },
+    "primary": {
+      "r": 0,
+      "g": 255,
+      "b": 232,
+      "a": 255
+    },
+    "info": {
+      "r": 50,
+      "g": 153,
+      "b": 255,
+      "a": 255
+    },
+    "success": {
+      "r": 11,
+      "g": 186,
+      "b": 131,
+      "a": 255
+    },
+    "warning": {
+      "r": 220,
+      "g": 162,
+      "b": 38,
+      "a": 255
+    },
+    "error": {
+      "r": 220,
+      "g": 38,
+      "b": 38,
+      "a": 255
+    },
+    "dark": {
+      "r": 84,
+      "g": 84,
+      "b": 91,
+      "a": 255
+    },
+    "textPrimary": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "textSecondary": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 127
+    },
+    "textDisabled": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 51
+    },
+    "actionDefault": {
+      "r": 0,
+      "g": 255,
+      "b": 232,
+      "a": 255
+    },
+    "actionDisabled": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 66
+    },
+    "actionDisabledBackground": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "background": {
+      "r": 9,
+      "g": 9,
+      "b": 11,
+      "a": 255
+    },
+    "backgroundGray": {
+      "r": 17,
+      "g": 17,
+      "b": 17,
+      "a": 255
+    },
+    "surface": {
+      "r": 20,
+      "g": 20,
+      "b": 22,
+      "a": 255
+    },
+    "drawerBackground": {
+      "r": 9,
+      "g": 9,
+      "b": 11,
+      "a": 255
+    },
+    "drawerText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 127
+    },
+    "drawerIcon": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 127
+    },
+    "appbarBackground": {
+      "r": 9,
+      "g": 9,
+      "b": 11,
+      "a": 255
+    },
+    "appbarText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 178
+    },
+    "linesDefault": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "linesInputs": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 76
+    },
+    "tableLines": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "tableStriped": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 51
+    },
+    "divider": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 30
+    },
+    "dividerLight": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 15
+    },
+    "consoleBackground": {
+      "r": 30,
+      "g": 30,
+      "b": 30,
+      "a": 255
+    },
+    "consoleForeground": {
+      "r": 212,
+      "g": 212,
+      "b": 212,
+      "a": 255
+    },
+    "consoleCursor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "consoleSelection": {
+      "r": 38,
+      "g": 79,
+      "b": 120,
+      "a": 255
+    },
+    "consoleBlack": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "consoleRed": {
+      "r": 205,
+      "g": 49,
+      "b": 49,
+      "a": 255
+    },
+    "consoleGreen": {
+      "r": 13,
+      "g": 188,
+      "b": 121,
+      "a": 255
+    },
+    "consoleYellow": {
+      "r": 229,
+      "g": 229,
+      "b": 16,
+      "a": 255
+    },
+    "consoleBlue": {
+      "r": 36,
+      "g": 114,
+      "b": 200,
+      "a": 255
+    },
+    "consoleMagenta": {
+      "r": 188,
+      "g": 63,
+      "b": 188,
+      "a": 255
+    },
+    "consoleCyan": {
+      "r": 17,
+      "g": 168,
+      "b": 205,
+      "a": 255
+    },
+    "consoleWhite": {
+      "r": 229,
+      "g": 229,
+      "b": 229,
+      "a": 255
+    },
+    "white": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "primaryContrastText": {
+      "r": 72,
+      "g": 72,
+      "b": 72,
+      "a": 255
+    },
+    "secondary": {
+      "r": 145,
+      "g": 145,
+      "b": 145,
+      "a": 255
+    },
+    "secondaryContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "tertiary": {
+      "r": 245,
+      "g": 109,
+      "b": 12,
+      "a": 255
+    },
+    "tertiaryContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "infoContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "successContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "warningContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "errorContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "darkContrastText": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "tableHover": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 10
+    },
+    "skeleton": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 28
+    },
+    "primaryDarken": "rgb(1,134,183)",
+    "primaryLighten": "rgb(11,189,254)",
+    "secondaryDarken": "rgb(255,31,105)",
+    "secondaryLighten": "rgb(255,102,153)",
+    "tertiaryDarken": "rgb(2,68,161)",
+    "tertiaryLighten": "rgb(4,103,241)",
+    "infoDarken": "rgb(10,133,255)",
+    "infoLighten": "rgb(92,173,255)",
+    "successDarken": "rgb(9,154,108)",
+    "successLighten": "rgb(13,222,156)",
+    "warningDarken": "rgb(193,142,31)",
+    "warningLighten": "rgb(225,176,71)",
+    "errorDarken": "rgb(193,31,31)",
+    "errorLighten": "rgb(225,71,71)",
+    "darkDarken": "rgb(23,23,28)",
+    "darkLighten": "rgb(56,56,67)",
+    "borderOpacity": 1,
+    "hoverOpacity": 0.06,
+    "rippleOpacity": 0.1,
+    "rippleOpacitySecondary": 0.2,
+    "grayDefault": "#9E9E9E",
+    "grayLight": "#BDBDBD",
+    "grayLighter": "#E0E0E0",
+    "grayDark": "#757575",
+    "grayDarker": "#616161",
+    "overlayDark": "rgba(33,33,33,0.4980392156862745)",
+    "overlayLight": "rgba(255,255,255,0.4980392156862745)"
+  },
+  "layoutProperties": {
+    "defaultBorderRadius": "10px",
+    "drawerMiniWidthLeft": "56px",
+    "drawerMiniWidthRight": "56px",
+    "drawerWidthLeft": "256px",
+    "drawerWidthRight": "240px",
+    "appbarHeight": "64px"
+  },
+  "mainContentSettings": {
+    "extraClass": "mt-4 mb-12 pa-2",
+    "extraClassWithBanners": "mt-n2 mb-12 pa-2",
+    "maxWidth": "ExtraExtraLarge"
+  },
+  "navMenuSettings": {
+    "showLogo": true,
+    "enableLogoFilter": false,
+    "elevation": 1,
+    "clipMode": "Never",
+    "variant": "Responsive",
+    "largeLogoUrl": "https://assets.ariscorp.de/62eb0e48-6a0e-432f-b90d-fbd6aca6eaac",
+    "smallLogoUrl": "https://assets.ariscorp.de/cb368123-74a3-4021-bb70-2fffbcdd05fa",
+    "faviconUrl": "https://assets.ariscorp.de/cb368123-74a3-4021-bb70-2fffbcdd05fa"
+  },
+  "topBarSettings": {
+    "showBreadcrumbs": true,
+    "dense": false,
+    "elevation": 1
+  },
+  "bottomBarSettings": {
+    "enabled": true,
+    "elevation": 1,
+    "showPoweredBy": true,
+    "showVersion": false,
+    "iconUrl": "https://directus.cyberca.de/assets/a61d95fa-d48c-4713-9f22-bfb6f7f97f4a?format=png"
+  },
+  "advancedSettings": {
+    "css": "",
+    "js": ""
+  },
+  "loginSettings": {
+    "title": "ArisCorp Hosting",
+    "subtitle": " ",
+    "backgroundOverlayOpacity": 0.6,
+    "showFooter": true
+  },
+  "createdDate": "0001-01-01T00:00:00"
+}
