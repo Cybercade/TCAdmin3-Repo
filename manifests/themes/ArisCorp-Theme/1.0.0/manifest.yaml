@@ -1,0 +1,12 @@
+identifier: "ArisCorp.Themes.ArisCorpTheme"
+name: "ArisCorp-Theme"
+version: "1.0.0"
+author: "Lucas-Gruber"
+shortDescription: "TCA3 Theme for ArisCorp"
+longDescription: |
+  # ArisCorp-Theme
+tags:
+  - "Theme"
+files:
+  - path: "ArisCorp-Theme.json"
+    type: "ThemeConfig"
