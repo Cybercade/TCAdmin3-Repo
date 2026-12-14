@@ -1,0 +1,42 @@
+<div class="cc-login cc-login--grid">
+  <!-- Schwebende Spiel-Logos: freigestellte Steam-Logos (logo.png), direkt vom Steam-CDN.
+       Hinweis: Der ImageProxy liefert ohne Login 401, deshalb direkte URLs. Dafür muss
+       „Trusted template“ aktiv sein (sonst entfernt der Sandbox-Filter fremde Bild-URLs).
+       Austauschen: Steam-App-ID in der URL ändern oder eine eigene Bild-URL eintragen. -->
+  <div class="cc-float d-none d-md-block" aria-hidden="true">
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/logo.png" alt=""></span>  <!-- Palworld -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221100/logo.png" alt=""></span>  <!-- DayZ -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/logo.png" alt=""></span>  <!-- Project Zomboid -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/270880/logo.png" alt=""></span>  <!-- American Truck Simulator -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1149460/logo.png" alt=""></span>  <!-- Icarus -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244210/logo.png" alt=""></span>  <!-- Assetto Corsa -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/logo.png" alt=""></span>  <!-- Rust -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/logo.png" alt=""></span>  <!-- Valheim -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/logo.png" alt=""></span>  <!-- Euro Truck Simulator 2 -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/logo.png" alt=""></span>  <!-- ARK -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/logo.png" alt=""></span>  <!-- 7 Days to Die -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/526870/logo.png" alt=""></span>  <!-- Satisfactory -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440900/logo.png" alt=""></span>  <!-- Conan Exiles -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/logo.png" alt=""></span>  <!-- Enshrouded -->
+    <span class="cc-float__item"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/logo.png" alt=""></span>  <!-- Counter-Strike 2 -->
+    <span class="cc-float__item cc-float__item--far"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/logo.png" alt=""></span>  <!-- Garry's Mod -->
+  </div>
+
+  <div class="cc-login__brand">
+    {% if Branding.LogoUrl and Branding.LogoUrl != '' %}
+      <img class="cc-login__logo" src="{{ Branding.LogoUrl }}" alt="Cybercade">
+    {% endif %}
+    <span class="cc-login__wordmark">Cybercade</span>
+  </div>
+
+  <section class="cc-login__card cc-glass">
+    <h1>Anmelden</h1>
+    <p class="cc-sub">Willkommen zurück bei Cybercade.</p>
+    {% component "login-form" %}
+  </section>
+
+  <div class="cc-login__foot">
+    <span>&copy; Cybercade</span>
+    <div class="cc-login__lang">{% component "language-selector" %}</div>
+  </div>
+</div>

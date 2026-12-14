@@ -1,0 +1,11 @@
+<div class="cc-svc-head cc-glass">
+  <div class="cc-svc-head__icon">
+    {% if Service.IconUrl and Service.IconUrl != '' %}<img src="{{ Service.IconUrl }}" alt="">{% else %}{% component "service-icon" %}{% endif %}
+  </div>
+  <div class="cc-svc-head__main">
+    <span class="cc-svc-head__title">{% component "live-name" %}</span>
+    <span class="cc-chip cc-status-pill">{% component "live-status" %}</span>
+    <span class="cc-chip cc-mono">{% component "game-connection-address" %}</span>
+  </div>
+  <div class="cc-svc-head__actions">{% component "service-power" %}</div>
+</div>

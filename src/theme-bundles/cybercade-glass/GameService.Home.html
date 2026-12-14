@@ -1,0 +1,98 @@
+{% component "game-status-alert" %}
+
+<section class="cc-hero">
+  {% if Service.ImageUrl and Service.ImageUrl != '' %}
+    <img class="cc-hero__bg" src="{{ Service.ImageUrl }}" alt="">
+  {% endif %}
+
+  <div class="cc-hero__top">
+    <div class="cc-hero__icon">
+      {% if Service.IconUrl and Service.IconUrl != '' %}<img src="{{ Service.IconUrl }}" alt="">{% else %}{% component "service-icon" %}{% endif %}
+    </div>
+    <div class="cc-hero__id">
+      <div class="cc-hero__game">{{ Service.BlueprintName }}</div>
+      <h1 class="cc-hero__name">{% component "live-name" %}</h1>
+    </div>
+    <div class="cc-hero__power">{% component "service-power" %}</div>
+  </div>
+
+  <div class="cc-hero__bar">
+    <span class="cc-hero__status"><span class="cc-dot"></span>{% component "live-status" %}<span class="cc-vsep"></span><span class="cc-label">{% component "live-uptime" %}</span></span>
+    <span class="cc-hero__addr">{% component "game-connection-address" %}</span>
+    <span class="cc-hero__facts">
+      {% if Service.ServerName and Service.ServerName != '' %}<span><i class="fa-solid fa-server"></i><b>{{ Service.ServerName }}</b></span>{% endif %}
+      {% if Service.DatacenterName and Service.DatacenterName != '' %}<span><i class="fa-solid fa-location-dot"></i><b>{{ Service.DatacenterName }}</b></span>{% endif %}
+      <span><i class="fa-solid fa-arrow-up"></i>{% component "live-network-up" %}</span>
+      <span><i class="fa-solid fa-arrow-down"></i>{% component "live-network-down" %}</span>
+    </span>
+  </div>
+</section>
+
+<div class="cc-gauges">
+  <div class="cc-gauge cc-glass" data-kind="cpu">
+    <div class="cc-ring"><i class="fa-solid fa-microchip"></i></div>
+    <div class="cc-gauge__text">
+      <div class="cc-gauge__label">CPU</div>
+      <div class="cc-gauge__value">{% component "live-cpu" %}</div>
+    </div>
+  </div>
+  <div class="cc-gauge cc-glass" data-kind="memory">
+    <div class="cc-ring"><i class="fa-solid fa-memory"></i></div>
+    <div class="cc-gauge__text">
+      <div class="cc-gauge__label">Arbeitsspeicher</div>
+      <div class="cc-gauge__value">{% component "live-memory" %} <small>/ {% component "live-memory-limit" %}</small></div>
+    </div>
+  </div>
+  <div class="cc-gauge cc-glass" data-kind="disk">
+    <div class="cc-ring"><i class="fa-solid fa-hard-drive"></i></div>
+    <div class="cc-gauge__text">
+      <div class="cc-gauge__label">Speicher</div>
+      <div class="cc-gauge__value">{% component "live-disk" %} <small>/ {% component "live-disk-limit" %}</small></div>
+    </div>
+  </div>
+  <div class="cc-gauge cc-glass" data-kind="players">
+    <div class="cc-ring"><i class="fa-solid fa-user-group"></i></div>
+    <div class="cc-gauge__text">
+      <div class="cc-gauge__label">Spieler</div>
+      <div class="cc-gauge__value">{% component "live-players" %} <small>/ {% component "live-players-max" %}</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="cc-bento">
+  <div class="cc-bento__main">
+    {% if Permissions.Console %}
+    <section class="cc-panel cc-glass">
+      <header class="cc-panel__head"><i class="fa-solid fa-terminal"></i> Konsole
+        <span class="cc-right"><span class="cc-dot"></span>{% component "live-status" %}</span>
+      </header>
+      <div class="cc-console">{% component "game-console" %}</div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="cc-bento__side">
+    <section class="cc-panel cc-glass">
+      <header class="cc-panel__head"><i class="fa-solid fa-plug"></i> Verbindung</header>
+      <div class="cc-panel__body">
+        <div class="cc-conn">
+          <div class="cc-conn__row"><span class="cc-conn__k">Game</span><span class="cc-conn__v">{% component "game-connection-address" %}</span></div>
+          {% if Service.RconPort and Service.RconPort != '' and Service.RconPort != 0 %}
+          <div class="cc-conn__row"><span class="cc-conn__k">RCON</span><span class="cc-conn__v">{% component "game-rcon-address" %}</span></div>
+          {% endif %}
+          {% if Permissions.Ftp %}
+          <div class="cc-conn__row"><span class="cc-conn__k">SFTP</span><span class="cc-conn__v">{% component "game-sftp-address" %}</span></div>
+          {% endif %}
+          {% if Service.ConnectUrl and Service.ConnectUrl != '' %}
+          <a class="cc-connect" href="{{ Service.ConnectUrl }}"><i class="fa-solid fa-play"></i> Direkt verbinden</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="cc-panel cc-glass">
+      <header class="cc-panel__head"><i class="fa-solid fa-clock-rotate-left"></i> Aktivität</header>
+      <div class="cc-panel__body">{% component "service-activity-list" %}</div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,815 @@
+/* ==========================================================================
+   CYBERCADE — Clean Glass Layout for TCAdmin v3            v2 · minimal
+   Base Stylesheet  →  Settings › Layout Templates › (Template) › Base CSS
+   Alle Surfaces nutzen nur diese Datei; die CSS-Boxen der Surfaces bleiben leer.
+   Custom Properties heißen --tca-cc-*, damit sie auch im Sandbox-Modus bleiben.
+   ========================================================================== */
+
+:root {
+  --tca-cc-bg: #09090f;
+  --tca-cc-glass: rgba(255, 255, 255, .035);
+  --tca-cc-glass-raised: rgba(255, 255, 255, .055);
+  --tca-cc-glass-solid: rgba(18, 18, 28, .88);
+  --tca-cc-border: rgba(255, 255, 255, .08);
+  --tca-cc-border-hi: rgba(255, 255, 255, .14);
+  --tca-cc-text: #ededf5;
+  --tca-cc-muted: #9a9aae;
+  --tca-cc-faint: #6b6b80;
+  --tca-cc-accent: #8b7cff;
+  --tca-cc-accent-2: #5ad1ff;
+  --tca-cc-green: #34d399;
+  --tca-cc-amber: #fbbf24;
+  --tca-cc-red: #f87171;
+  --tca-cc-grad: linear-gradient(135deg, #8b7cff 0%, #5ad1ff 100%);
+  --tca-cc-blur: blur(24px) saturate(140%);
+  --tca-cc-radius: 16px;
+  --tca-cc-gap: 12px;               /* Abstand der schwebenden Inseln zum Rand */
+  --tca-cc-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 50px -24px rgba(0, 0, 0, .7);
+  --tca-cc-font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --tca-cc-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hintergrund: zwei weiche Lichtflächen, sonst ruhig
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--tca-cc-bg) !important;
+  background-image:
+    radial-gradient(900px 600px at 0% 0%, rgba(139, 124, 255, .16), transparent 65%),
+    radial-gradient(800px 600px at 100% 100%, rgba(90, 209, 255, .09), transparent 65%) !important;
+  background-attachment: fixed !important;
+  color-scheme: dark;
+}
+body {
+  background: transparent !important;
+  color: var(--tca-cc-text);
+  font-family: var(--tca-cc-font);
+  -webkit-font-smoothing: antialiased;
+}
+.mud-layout,
+.mud-main-content,
+.mud-container,
+.mud-table-container,
+.mud-table-pagination,
+.mud-toolbar,
+.mud-tabs-toolbar,
+.mud-tabs-tabbar { background: transparent !important; }
+
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .14) transparent; }
+::selection { background: rgba(139, 124, 255, .35); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   2. Glas-Flächen
+   -------------------------------------------------------------------------- */
+.mud-appbar,
+.mud-drawer {
+  background: rgba(16, 16, 24, .55) !important;
+  backdrop-filter: var(--tca-cc-blur);
+  border: 1px solid var(--tca-cc-border) !important;
+  box-shadow: var(--tca-cc-shadow) !important;
+  color: var(--tca-cc-text) !important;
+}
+
+.mud-main-content .mud-paper,
+.mud-main-content .mud-card,
+.cc-glass {
+  background-color: var(--tca-cc-glass) !important;
+  backdrop-filter: var(--tca-cc-blur);
+  border: 1px solid var(--tca-cc-border) !important;
+  border-radius: var(--tca-cc-radius) !important;
+  box-shadow: var(--tca-cc-shadow) !important;
+  color: var(--tca-cc-text);
+}
+.mud-main-content .mud-paper .mud-paper,
+.mud-main-content .mud-paper .mud-card,
+.mud-main-content .mud-card .mud-paper,
+.cc-glass .mud-paper,
+.cc-glass .mud-card,
+.mud-table-cell .mud-paper,
+.mud-table-cell .mud-card {
+  background-color: transparent !important;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+
+.mud-popover,
+.mud-dialog,
+.mud-snackbar,
+.mud-tooltip {
+  background: var(--tca-cc-glass-solid) !important;
+  backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid var(--tca-cc-border-hi) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8) !important;
+  color: var(--tca-cc-text) !important;
+}
+.mud-overlay-dark { background: rgba(5, 5, 10, .6) !important; backdrop-filter: blur(3px); }
+
+/* --------------------------------------------------------------------------
+   3. Shell: Topbar, Menü und Fußleiste bleiben an ihrem Platz (keine
+      Positionsänderung, damit nichts verrutscht), nur Kanten und Glas
+   -------------------------------------------------------------------------- */
+.mud-appbar { border-width: 0 0 1px 0 !important; border-radius: 0 !important; }
+.mud-drawer { border-width: 0 1px 0 0 !important; border-radius: 0 !important; }
+.mud-appbar.mud-appbar-fixed-bottom,
+.mud-main-content > footer,
+footer.mud-appbar {
+  border-width: 1px 0 0 0 !important;
+  background: rgba(16, 16, 24, .85) !important;
+  padding-left: 16px !important; padding-right: 16px !important;
+  box-sizing: border-box;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Navigation
+   -------------------------------------------------------------------------- */
+.mud-navmenu .mud-nav-link {
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: calc(100% - 16px) !important;
+  margin: 1px 8px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 10px !important;
+  color: var(--tca-cc-muted) !important;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.mud-navmenu .mud-nav-link .mud-icon-root,
+.mud-navmenu .mud-nav-link i { color: var(--tca-cc-faint) !important; transition: color .15s; }
+.mud-navmenu .mud-nav-link:hover { background: rgba(255, 255, 255, .04) !important; color: var(--tca-cc-text) !important; }
+.mud-navmenu .mud-nav-link.active {
+  position: relative;
+  color: var(--tca-cc-text) !important;
+  background: linear-gradient(90deg, rgba(139, 124, 255, .16), rgba(139, 124, 255, .04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(139, 124, 255, .22) !important;
+}
+.mud-navmenu .mud-nav-link.active::before {
+  content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--tca-cc-grad);
+}
+.mud-navmenu .mud-nav-link.active .mud-icon-root,
+.mud-navmenu .mud-nav-link.active i { color: var(--tca-cc-accent) !important; }
+
+/* --------------------------------------------------------------------------
+   5. Controls
+   -------------------------------------------------------------------------- */
+.mud-button-root { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; border-radius: 10px !important; }
+.mud-button-filled.mud-button-filled-primary {
+  background: var(--tca-cc-accent) !important;
+  color: #fff !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .2) inset, 0 6px 18px -8px rgba(139, 124, 255, .9) !important;
+  transition: filter .15s, transform .15s;
+}
+.mud-button-filled.mud-button-filled-primary:hover { filter: brightness(1.1); }
+.mud-button-filled.mud-button-filled-primary:active { transform: translateY(1px); }
+.mud-button-outlined,
+.mud-button-text.cc-btn-ghost {
+  border: 1px solid var(--tca-cc-border-hi) !important;
+  background: rgba(255, 255, 255, .03) !important;
+  color: var(--tca-cc-text) !important;
+}
+.mud-button-outlined:hover { background: rgba(255, 255, 255, .07) !important; }
+
+.mud-input.mud-input-outlined { background: rgba(255, 255, 255, .025); border-radius: 10px; }
+.mud-input.mud-input-outlined .mud-input-outlined-border {
+  border-color: var(--tca-cc-border-hi) !important;
+  border-radius: 10px !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+.mud-input.mud-input-outlined:focus-within .mud-input-outlined-border {
+  border-color: var(--tca-cc-accent) !important;
+  box-shadow: 0 0 0 3px rgba(139, 124, 255, .18);
+}
+
+.mud-chip { border: 1px solid var(--tca-cc-border); }
+.mud-tab-slider { background: var(--tca-cc-accent) !important; }
+.mud-progress-linear-bar { background: var(--tca-cc-accent) !important; }
+
+/* Tabellen & DataGrids (z. B. Service-Liste) */
+.mud-table-head .mud-table-cell {
+  background-color: rgba(255, 255, 255, .02) !important;
+  color: var(--tca-cc-faint) !important;
+  font-size: .74rem !important; font-weight: 500 !important;
+  border-bottom: 1px solid var(--tca-cc-border) !important;
+  padding-top: 12px !important; padding-bottom: 12px !important;
+  white-space: nowrap;
+}
+.mud-table-head .mud-table-cell .mud-icon-button { opacity: .35; transition: opacity .15s; }
+.mud-table-head .mud-table-cell:hover .mud-icon-button { opacity: .9; }
+.mud-table-cell {
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .045) !important;
+  padding-top: 8px !important; padding-bottom: 8px !important;
+  vertical-align: middle;
+}
+.mud-table-body .mud-table-row { transition: background-color .15s; }
+.mud-table-body .mud-table-row:hover > .mud-table-cell { background-color: rgba(139, 124, 255, .05); }
+
+/* Fixierte Spalten (Actions) brauchen einen deckenden Hintergrund */
+.mud-table .sticky-left,
+.mud-table .sticky-right {
+  background-color: #101018 !important;
+  box-shadow: none !important;
+}
+.mud-table .sticky-right { border-left: 1px solid var(--tca-cc-border) !important; }
+.mud-table-body .mud-table-row:hover > .sticky-left,
+.mud-table-body .mud-table-row:hover > .sticky-right { background-color: #15141f !important; }
+
+/* Actions (td.entity-actions-cell): Power als runde Icon-Buttons, „Manage" als Pille */
+.mud-table .entity-actions-cell { white-space: nowrap; padding-left: 12px !important; padding-right: 12px !important; }
+.entity-actions-cell .mud-button-root {
+  display: inline-flex !important; vertical-align: middle;
+  height: 32px; min-width: 0 !important; margin: 0 2px !important;
+  border-radius: 10px !important; transition: background-color .15s, color .15s;
+}
+.entity-actions-cell button.mud-button-root {           /* Restart / Stop / Start */
+  width: 32px; padding: 0 !important;
+  background-color: rgba(255, 255, 255, .04) !important;
+  box-shadow: inset 0 0 0 1px var(--tca-cc-border);
+}
+.entity-actions-cell button.mud-button-root .mud-button-label { font-size: 0; gap: 0; }
+.entity-actions-cell button.mud-button-root .mud-button-icon-start { margin: 0 !important; }
+.entity-actions-cell button.mud-button-root .mud-icon-root { font-size: 1.1rem !important; width: 18px; height: 18px; }
+.entity-actions-cell [data-kind="start"]   { color: var(--tca-cc-green) !important; }
+.entity-actions-cell [data-kind="stop"]    { color: var(--tca-cc-red) !important; }
+.entity-actions-cell [data-kind="restart"] { color: var(--tca-cc-amber) !important; }
+.entity-actions-cell [data-kind="start"]:hover   { background-color: rgba(52, 211, 153, .14) !important; }
+.entity-actions-cell [data-kind="stop"]:hover    { background-color: rgba(248, 113, 113, .14) !important; }
+.entity-actions-cell [data-kind="restart"]:hover { background-color: rgba(251, 191, 36, .14) !important; }
+.entity-actions-cell a.mud-button-root {                /* Manage */
+  padding: 0 12px 0 10px !important; margin-left: 6px !important;
+  background-color: rgba(139, 124, 255, .14) !important;
+  box-shadow: inset 0 0 0 1px rgba(139, 124, 255, .3);
+  color: #c9c2ff !important; font-size: .82rem !important; font-weight: 500 !important;
+}
+.entity-actions-cell a.mud-button-root:hover { background-color: rgba(139, 124, 255, .26) !important; color: #fff !important; }
+.entity-actions-cell a.mud-button-root .mud-icon-root { width: 16px; height: 16px; color: inherit !important; }
+
+/* Spalte „Game" (td.game-image-cell): Bildkachel, Name unten links ohne graue Pille */
+.mud-table .game-image-cell { padding: 8px 12px 8px 14px !important; width: 1%; }
+.game-image-cell .row-game-image {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: 200px; height: 56px;
+  border-radius: 12px !important;
+  background-size: cover !important; background-position: center 35% !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 20px -12px rgba(0, 0, 0, .9) !important;
+  transition: transform .2s, box-shadow .2s;
+}
+.game-image-cell .row-game-image::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 8, 14, .92) 0%, rgba(8, 8, 14, .35) 55%, rgba(8, 8, 14, .05) 100%);
+}
+.mud-table-row:hover .game-image-cell .row-game-image {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(139, 124, 255, .45), 0 10px 24px -12px rgba(139, 124, 255, .6) !important;
+}
+.game-image-cell .row-game-image > [role="group"] {
+  position: relative; z-index: 1;
+  align-items: flex-start !important; justify-content: flex-end !important;
+  padding: 0 12px 8px;
+}
+.game-image-cell .mud-chip {
+  height: auto !important; margin: 0 !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none;
+}
+.game-image-cell .mud-chip-content a { color: #fff !important; text-decoration: none !important; }
+.game-image-cell .mud-chip-content a > div {
+  min-width: 0 !important; max-width: 176px !important; text-align: left !important;
+  white-space: nowrap; font-size: .82rem; font-weight: 600; letter-spacing: -.005em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+
+/* Status-Chips: getönt statt knallig gefüllt */
+.mud-table-cell:not(.game-image-cell) .mud-chip { height: 26px !important; font-size: .76rem !important; font-weight: 500; border-radius: 999px !important; }
+.mud-table-cell .mud-chip-filled.mud-chip-color-success { background: rgba(52, 211, 153, .12) !important; color: #4ee0a8 !important; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .3); }
+.mud-table-cell .mud-chip-filled.mud-chip-color-error   { background: rgba(248, 113, 113, .12) !important; color: #fb8f8f !important; box-shadow: inset 0 0 0 1px rgba(248, 113, 113, .3); }
+.mud-table-cell .mud-chip-filled.mud-chip-color-warning { background: rgba(251, 191, 36, .12) !important;  color: #fcd062 !important; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .3); }
+.mud-table-cell .mud-chip-filled .mud-chip-icon,
+.mud-table-cell .mud-chip-filled .mud-icon-root { color: inherit !important; }
+
+/* --- Tabellen-Feinschliff: Spalten über data-label ------------------------ */
+/* Container */
+.mud-main-content .mud-data-grid {
+  overflow: hidden;
+  border-radius: 18px !important;
+}
+.mud-data-grid .mud-table-container { border-radius: 0 !important; }
+
+/* ID: klein, mono, mit # */
+.mud-table-body td[data-label="ServiceId"],
+.mud-table-body td[data-label="Id"] {
+  font-family: var(--tca-cc-mono); font-size: .78rem !important; color: var(--tca-cc-faint) !important;
+}
+.mud-table-body td[data-label="ServiceId"]::before,
+.mud-table-body td[data-label="Id"]::before { content: "#"; opacity: .6; }
+
+/* Name: die wichtigste Info, kräftig */
+.mud-table-body td[data-label="Name"] { font-weight: 600 !important; color: var(--tca-cc-text) !important; font-size: .9rem !important; }
+
+/* Hostname und Port: technisch, mono, gedämpft */
+.mud-table-body td[data-label="Hostname"],
+.mud-table-body td[data-label="Port"],
+.mud-table-body td[data-label="IP"] {
+  font-family: var(--tca-cc-mono); font-size: .8rem !important; color: var(--tca-cc-muted) !important;
+}
+
+/* Host und Owner: ruhige Links statt Lila-Flut */
+.mud-table-body td[data-label="Host"] a,
+.mud-table-body td[data-label="Owner"] a,
+.mud-table-body td[data-label="Server"] a {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--tca-cc-text) !important; text-decoration: none !important;
+  opacity: .88; transition: color .15s, opacity .15s;
+}
+.mud-table-body td[data-label="Host"] a:hover,
+.mud-table-body td[data-label="Owner"] a:hover,
+.mud-table-body td[data-label="Server"] a:hover { color: #c9c2ff !important; opacity: 1; }
+.mud-table-body td[data-label="Host"] a::before,
+.mud-table-body td[data-label="Server"] a::before {
+  content: ""; width: 7px; height: 7px; border-radius: 2px;
+  background: var(--tca-cc-accent-2); box-shadow: 0 0 0 3px rgba(90, 209, 255, .14);
+}
+.mud-table-body td[data-label="Owner"] a::before {
+  content: ""; width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .9) 0 22%, transparent 23%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(255, 255, 255, .9) 0 60%, transparent 61%),
+    var(--tca-cc-grad);
+  opacity: .85;
+}
+
+/* Status: Punkt + Text statt Icon-Chip */
+.mud-table-body td[data-label="Status"] .mud-chip .mud-chip-icon,
+.mud-table-body td[data-label="Status"] .mud-chip .mud-icon-root { display: none !important; }
+.mud-table-body td[data-label="Status"] .mud-chip { padding: 0 12px 0 10px !important; gap: 8px; }
+.mud-table-body td[data-label="Status"] .mud-chip::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: 0 0 auto;
+}
+.mud-table-body td[data-label="Status"] .mud-chip-color-success::before { box-shadow: 0 0 8px currentColor; }
+
+/* Actions: Luft zum rechten Rand */
+.mud-table .entity-actions-cell,
+.mud-table th.sticky-right { padding-right: 18px !important; }
+
+/* Pagination */
+.mud-table-pagination {
+  border-top: 1px solid var(--tca-cc-border) !important;
+  color: var(--tca-cc-muted) !important; font-size: .82rem;
+}
+.mud-table-pagination .mud-select .mud-input { background: transparent !important; }
+.mud-table-pagination .mud-icon-button { border-radius: 10px !important; color: var(--tca-cc-muted) !important; }
+.mud-table-pagination .mud-icon-button:not(:disabled):hover { background-color: rgba(255, 255, 255, .06) !important; color: var(--tca-cc-text) !important; }
+
+.mud-typography-h1, .mud-typography-h2, .mud-typography-h3,
+.mud-typography-h4, .mud-typography-h5, .mud-typography-h6 {
+  font-family: var(--tca-cc-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em !important;
+}
+
+/* ==========================================================================
+   6. Cybercade-Bausteine
+   ========================================================================== */
+.cc-label { font-size: .78rem; font-weight: 500; color: var(--tca-cc-muted); }
+.cc-gradient-text {
+  background: var(--tca-cc-grad);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.cc-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--tca-cc-border);
+  font-size: .78rem; color: var(--tca-cc-muted); white-space: nowrap;
+}
+.cc-chip i { font-size: .72rem; opacity: .8; }
+.cc-mono { font-family: var(--tca-cc-mono); font-size: .76rem; }
+
+/* Status-Pill über <html data-tca-status="…"> */
+.cc-status-pill { color: var(--tca-cc-text); }
+.cc-status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tca-cc-faint); }
+html[data-tca-status="started"]  .cc-status-pill::before { background: var(--tca-cc-green); box-shadow: 0 0 0 3px rgba(52, 211, 153, .18); }
+html[data-tca-status="stopped"]  .cc-status-pill::before { background: var(--tca-cc-red);   box-shadow: 0 0 0 3px rgba(248, 113, 113, .18); }
+html[data-tca-status="starting"] .cc-status-pill::before,
+html[data-tca-status="stopping"] .cc-status-pill::before { background: var(--tca-cc-amber); box-shadow: 0 0 0 3px rgba(251, 191, 36, .18); animation: cc-blink 1.2s ease-in-out infinite; }
+
+/* --------------------------------------------------------------------------
+   7. LoginPage: eine zentrierte Karte auf eigenem Hintergrund
+   -------------------------------------------------------------------------- */
+/* Fremde Hintergrundbilder der Login-Hülle entfernen (z. B. „Total Control") */
+body:has(.cc-login),
+body:has(.cc-login) *:has(.cc-login) { background-image: none !important; }
+
+.cc-login {
+  position: fixed; inset: 0; z-index: 1; overflow-y: auto; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 20px;
+  background: #08080d;
+}
+
+/* Variante A „Aurora“ (Standard): ein breiter, weicher Lichtschleier oben */
+.cc-login::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -10%; right: -10%; top: -38vh; height: 75vh;
+  background:
+    radial-gradient(50% 60% at 35% 100%, rgba(139, 124, 255, .38), transparent 70%),
+    radial-gradient(45% 55% at 68% 100%, rgba(90, 209, 255, .20), transparent 70%);
+  filter: blur(30px);
+}
+.cc-login::after {                  /* feine Horizontlinie unter dem Schleier */
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 15%; right: 15%; top: 36vh; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .10), transparent);
+}
+
+/* Variante B „Raster“: Punktraster, das zur Mitte hin sichtbar wird.
+   Aktivieren: in LoginPage.html class="cc-login cc-login--grid" */
+.cc-login--grid::before {
+  left: 0; right: 0; top: 0; height: 100%;
+  background-image: radial-gradient(rgba(170, 160, 255, .30) 1.2px, transparent 1.8px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 10%, transparent 100%);
+  filter: none;
+}
+.cc-login--grid::after {
+  left: 0; right: 0; top: -20vh; height: 60vh;
+  background: radial-gradient(40% 50% at 50% 100%, rgba(139, 124, 255, .22), transparent 70%);
+  filter: blur(20px);
+}
+
+/* Variante C „Linienraster“: feines Gitter mit einzelnen leuchtenden Zellen.
+   Aktivieren: in LoginPage.html class="cc-login cc-login--cells" */
+.cc-login--cells::before {
+  left: 0; right: 0; top: 0; height: 100%;
+  background-image:
+    linear-gradient(rgba(170, 160, 255, .10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170, 160, 255, .10) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: calc(50% + 20px) calc(50% + 20px);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 48%, #000 15%, transparent 100%);
+  filter: none;
+}
+.cc-login--cells::after {
+  left: 0; right: 0; top: -22vh; height: 60vh;
+  background: radial-gradient(38% 50% at 50% 100%, rgba(139, 124, 255, .18), transparent 70%);
+  filter: blur(24px);
+}
+.cc-cells { display: none; }
+.cc-login--cells .cc-cells {
+  display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 48%, #000 20%, transparent 95%);
+}
+.cc-login--cells .cc-cells span {
+  position: absolute; width: 39px; height: 39px;
+  background: rgba(139, 124, 255, .22);
+  box-shadow: 0 0 24px rgba(139, 124, 255, .35), inset 0 0 0 1px rgba(139, 124, 255, .45);
+  animation: cc-cell 6s ease-in-out infinite;
+}
+/* Positionen auf dem Raster: 50% + 1px + 40px · n */
+.cc-login--cells .cc-cells span:nth-child(1) { left: calc(50% + 1px - 40px * 9); top: calc(50% + 1px - 40px * 6); }
+.cc-login--cells .cc-cells span:nth-child(2) { left: calc(50% + 1px + 40px * 7); top: calc(50% + 1px - 40px * 4); animation-delay: -1.5s; background: rgba(90, 209, 255, .18); box-shadow: 0 0 24px rgba(90, 209, 255, .3), inset 0 0 0 1px rgba(90, 209, 255, .45); }
+.cc-login--cells .cc-cells span:nth-child(3) { left: calc(50% + 1px - 40px * 8); top: calc(50% + 1px + 40px * 3); animation-delay: -3s; }
+.cc-login--cells .cc-cells span:nth-child(4) { left: calc(50% + 1px + 40px * 9); top: calc(50% + 1px + 40px * 2); animation-delay: -4.5s; }
+.cc-login--cells .cc-cells span:nth-child(5) { left: calc(50% + 1px - 40px * 5); top: calc(50% + 1px + 40px * 7); animation-delay: -2.2s; background: rgba(90, 209, 255, .18); box-shadow: 0 0 24px rgba(90, 209, 255, .3), inset 0 0 0 1px rgba(90, 209, 255, .45); }
+.cc-login--cells .cc-cells span:nth-child(6) { left: calc(50% + 1px + 40px * 5); top: calc(50% + 1px - 40px * 8); animation-delay: -5.2s; }
+@keyframes cc-cell { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Schwebende Spiel-Logos in kleinen Glas-Quadraten (Login).
+   Container bekommt im Template "d-none d-md-block", also nur auf breiten Bildschirmen. */
+.cc-float { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.cc-float__item {
+  position: absolute; display: grid; place-items: center;
+  width: 78px; height: 78px; padding: 8px; box-sizing: border-box;
+  border-radius: 20px;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, .10), transparent 85%),
+    rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .10) inset, 0 18px 34px -16px rgba(0, 0, 0, .9);
+  opacity: .95;
+  animation: cc-float 13s ease-in-out infinite;
+  --tca-cc-r: -3deg;
+}
+.cc-float__item img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  /* heller Schein hinter dem Logo, damit auch dunkle Logos lesbar sind */
+  filter: brightness(1.15) contrast(1.05) drop-shadow(0 0 6px rgba(255, 255, 255, .18)) drop-shadow(0 2px 4px rgba(0, 0, 0, .7));
+}
+.cc-float__item::after {            /* Glasreflex */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .14) 0%, transparent 40%);
+}
+/* hintere Ebene: kleiner und gedämpfter, aber scharf */
+.cc-float__item--far { width: 56px; height: 56px; padding: 6px; border-radius: 15px; opacity: .55; animation-duration: 18s; }
+
+/* Option: alle Logos einheitlich weiß, maximal ruhig und lesbar.
+   Aktivieren: im Template class="cc-float cc-float--mono d-none d-md-block" */
+.cc-float--mono .cc-float__item img { filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); opacity: .9; }
+
+/* Positionen: links und rechts der Karte verteilt */
+.cc-float__item:nth-child(1) { left: 6%; top: 10%; --tca-cc-r: -6deg; animation-delay: -2s; }
+.cc-float__item:nth-child(2) { left: 17%; top: 24%; --tca-cc-r: 5deg; animation-delay: -7s; }
+.cc-float__item:nth-child(3) { left: 9%; top: 42%; --tca-cc-r: 3deg; animation-delay: -4s; }
+.cc-float__item:nth-child(4) { left: 23%; top: 55%; --tca-cc-r: -4deg; animation-delay: -10s; }
+.cc-float__item:nth-child(5) { left: 4%; top: 70%; --tca-cc-r: 6deg; animation-delay: -12s; }
+.cc-float__item:nth-child(6) { left: 15%; top: 84%; --tca-cc-r: -3deg; animation-delay: -5s; }
+.cc-float__item:nth-child(7) { left: 27%; top: 8%; --tca-cc-r: 4deg; animation-delay: -9s; }
+.cc-float__item:nth-child(8) { left: 29%; top: 36%; --tca-cc-r: -5deg; animation-delay: -1s; }
+.cc-float__item:nth-child(9) { right: 6%; top: 12%; --tca-cc-r: 5deg; animation-delay: -3s; }
+.cc-float__item:nth-child(10) { right: 18%; top: 22%; --tca-cc-r: -4deg; animation-delay: -8s; }
+.cc-float__item:nth-child(11) { right: 8%; top: 40%; --tca-cc-r: 6deg; animation-delay: -11s; }
+.cc-float__item:nth-child(12) { right: 24%; top: 52%; --tca-cc-r: -6deg; animation-delay: -6s; }
+.cc-float__item:nth-child(13) { right: 5%; top: 66%; --tca-cc-r: -3deg; animation-delay: -13s; }
+.cc-float__item:nth-child(14) { right: 17%; top: 80%; --tca-cc-r: 4deg; animation-delay: -2s; }
+.cc-float__item:nth-child(15) { right: 28%; top: 10%; --tca-cc-r: 3deg; animation-delay: -14s; }
+.cc-float__item:nth-child(16) { right: 29%; top: 72%; --tca-cc-r: -5deg; animation-delay: -7s; }
+
+@keyframes cc-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--tca-cc-r)); }
+  50%      { transform: translate3d(0, -16px, 0) rotate(calc(var(--tca-cc-r) * -.4)); }
+}
+
+.cc-login__brand {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px; text-decoration: none;
+}
+.cc-login__logo { height: 40px; width: auto; display: block; filter: drop-shadow(0 6px 18px rgba(139, 124, 255, .45)); }
+.cc-login__wordmark { font-size: 1.15rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--tca-cc-text); }
+
+.cc-login__card {
+  position: relative;
+  width: min(400px, 100%); padding: 32px 30px 26px !important;
+  border-radius: 22px !important;
+  background-color: rgba(18, 18, 28, .72) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 80px -30px rgba(0, 0, 0, .9) !important;
+}
+.cc-login__card::after {            /* feine Glanzkante oben */
+  content: ""; position: absolute; left: 14%; right: 14%; top: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+  pointer-events: none;
+}
+.cc-login__card h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+.cc-login__card .cc-sub { color: var(--tca-cc-muted); margin: 0 0 24px; font-size: .9rem; }
+.cc-login__card .mud-paper,
+.cc-login__card .mud-card {
+  background-color: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; backdrop-filter: none;
+}
+/* Formular-Feinschliff */
+.cc-login__card .mud-input-control { margin-top: 0 !important; margin-bottom: 12px !important; }
+.cc-login__card .mud-input.mud-input-outlined { background-color: rgba(255, 255, 255, .03) !important; }
+.cc-login__card .mud-input-adornment .mud-icon-root { color: var(--tca-cc-faint) !important; }
+.cc-login__card .mud-input:focus-within .mud-input-adornment .mud-icon-root { color: var(--tca-cc-accent) !important; }
+.cc-login__card .mud-button-filled { width: 100%; height: 46px; font-size: .95rem !important; }
+.cc-login__card .mud-button-outlined { width: 100%; height: 42px; }
+.cc-login__card a:not(.mud-button-root) { color: var(--tca-cc-muted) !important; text-decoration: none !important; font-size: .84rem; }
+.cc-login__card a:not(.mud-button-root):hover { color: var(--tca-cc-text) !important; }
+.cc-login__card .mud-link,
+.cc-login__card .mud-button-text,
+.cc-login__card .mud-primary-text:not(.mud-icon-root) { color: var(--tca-cc-muted) !important; text-decoration: none !important; }
+.cc-login__card .mud-link:hover,
+.cc-login__card .mud-button-text:hover { color: var(--tca-cc-text) !important; background-color: transparent !important; }
+
+/* Fußzeile: Copyright links, kompakte Sprachauswahl rechts */
+.cc-login__foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  width: min(400px, 100%); margin-top: 16px; padding: 0 4px;
+  color: var(--tca-cc-faint); font-size: .78rem;
+}
+.cc-login__foot > span { white-space: nowrap; }
+.cc-login__lang { flex: 0 0 auto; width: 168px; }
+.cc-login__lang .mud-input-control { margin: 0 !important; width: 100% !important; min-width: 0 !important; }
+.cc-login__lang .mud-input.mud-input-outlined { min-height: 36px; background-color: transparent !important; font-size: .82rem; }
+.cc-login__lang .mud-input-outlined-border { border-color: var(--tca-cc-border) !important; }
+.cc-login__lang .mud-input-slot { padding-top: 7px !important; padding-bottom: 7px !important; color: var(--tca-cc-muted) !important; }
+.cc-login__lang .mud-icon-root { width: 18px !important; height: 18px !important; color: var(--tca-cc-faint) !important; }
+
+/* --------------------------------------------------------------------------
+   8. Service-Seiten
+   -------------------------------------------------------------------------- */
+/* 8a. Schlanke Kopfzeile (GameService.Header) für Unterseiten wie Dateien,
+       Backups usw. Auf der Übersicht übernimmt der große Hero und die Zeile verschwindet. */
+.cc-svc-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px;
+  padding: 12px 16px; margin: 0 0 16px;
+}
+.mud-main-content:has(.cc-hero) .cc-svc-head { display: none; }
+.cc-svc-head__icon {
+  width: 40px; height: 40px; flex: 0 0 auto; border-radius: 11px; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--tca-cc-glass-raised); border: 1px solid var(--tca-cc-border-hi);
+}
+.cc-svc-head__icon img { width: 100%; height: 100%; object-fit: cover; }
+.cc-svc-head__main { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cc-svc-head__title { font-size: 1.05rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-svc-head__actions { flex: 0 0 auto; display: flex; gap: 8px; align-items: center; }
+
+/* 8b. Hero (GameService.Home): Spielbild, Icon, Name, Power und Info-Leiste */
+.cc-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 280px; margin: 0 0 16px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: 22px; border: 1px solid var(--tca-cc-border-hi);
+  background:
+    radial-gradient(600px 300px at 85% 0%, rgba(90, 209, 255, .22), transparent 70%),
+    radial-gradient(700px 360px at 10% 10%, rgba(139, 124, 255, .32), transparent 70%),
+    #0e0e17;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9);
+}
+.cc-hero__bg {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  opacity: .6; transform: scale(1.04);
+}
+.cc-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(to top, #0b0b12 0%, rgba(11, 11, 18, .72) 38%, rgba(11, 11, 18, .12) 100%),
+    linear-gradient(90deg, rgba(11, 11, 18, .65) 0%, transparent 65%);
+}
+.cc-hero__top { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 18px 22px; padding: 32px 30px 22px; }
+.cc-hero__icon {
+  width: 88px; height: 88px; flex: 0 0 auto; overflow: hidden;
+  display: grid; place-items: center; border-radius: 24px;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .85), 0 0 0 6px rgba(255, 255, 255, .03);
+}
+.cc-hero__icon img { width: 100%; height: 100%; object-fit: cover; }
+.cc-hero__id { flex: 1 1 260px; min-width: 0; }
+.cc-hero__game {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+}
+.cc-hero__name {
+  margin: 6px 0 0; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05;
+  font-weight: 700; letter-spacing: -.035em; color: #fff;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cc-hero__power { flex: 0 0 auto; display: flex; gap: 8px; }
+.cc-hero__power .mud-button-root {
+  height: 40px; padding: 0 16px !important;
+  background: rgba(255, 255, 255, .08) !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  backdrop-filter: blur(14px); color: #fff !important;
+}
+.cc-hero__power .mud-button-root:hover { background: rgba(255, 255, 255, .14) !important; }
+.cc-hero__power .mud-button-filled-primary,
+.cc-hero__power [data-kind="start"] { background: var(--tca-cc-accent) !important; border-color: transparent !important; }
+
+.cc-hero__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
+  padding: 14px 30px;
+  background: rgba(255, 255, 255, .035); backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: .86rem; color: var(--tca-cc-muted);
+}
+.cc-hero__bar b { color: var(--tca-cc-text); font-weight: 500; }
+.cc-hero__status { display: inline-flex; align-items: center; gap: 10px; color: var(--tca-cc-text); font-weight: 500; }
+.cc-hero__addr { display: inline-flex; align-items: center; gap: 8px; font-family: var(--tca-cc-mono); font-size: .82rem; color: var(--tca-cc-text); }
+.cc-hero__facts { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; }
+.cc-hero__facts span { display: inline-flex; align-items: center; gap: 7px; }
+.cc-hero__facts i { color: var(--tca-cc-faint); font-size: .8rem; }
+
+.cc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tca-cc-faint); flex: 0 0 auto; }
+html[data-tca-status="started"]  .cc-dot { background: var(--tca-cc-green); box-shadow: 0 0 0 4px rgba(52, 211, 153, .18), 0 0 12px rgba(52, 211, 153, .8); }
+html[data-tca-status="stopped"]  .cc-dot { background: var(--tca-cc-red);   box-shadow: 0 0 0 4px rgba(248, 113, 113, .18); }
+html[data-tca-status="starting"] .cc-dot,
+html[data-tca-status="stopping"] .cc-dot { background: var(--tca-cc-amber); box-shadow: 0 0 0 4px rgba(251, 191, 36, .18); animation: cc-blink 1.2s ease-in-out infinite; }
+.cc-vsep { width: 1px; height: 14px; background: rgba(255, 255, 255, .15); }
+
+/* 8c. Ring-Gauges */
+.cc-gauges {
+  display: grid; gap: 12px; margin: 0 0 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.cc-gauge { display: flex; align-items: center; gap: 16px; padding: 16px 18px !important; --tca-cc-v: 0; --tca-cc-ring: #8b7cff; }
+.cc-gauge[data-kind="cpu"]     { --tca-cc-v: var(--svc-cpu, 0);     --tca-cc-ring: #8b7cff; }
+.cc-gauge[data-kind="memory"]  { --tca-cc-v: var(--svc-memory, 0);  --tca-cc-ring: #5ad1ff; }
+.cc-gauge[data-kind="disk"]    { --tca-cc-v: var(--svc-disk, 0);    --tca-cc-ring: #c084fc; }
+.cc-gauge[data-kind="players"] { --tca-cc-v: var(--svc-players, 0); --tca-cc-ring: #34d399; }
+.cc-ring {
+  position: relative; width: 58px; height: 58px; flex: 0 0 auto;
+  display: grid; place-items: center; border-radius: 50%;
+  color: var(--tca-cc-ring); font-size: .95rem;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .03), transparent);
+}
+.cc-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--tca-cc-ring) calc(min(var(--tca-cc-v), 100) * 1%), rgba(255, 255, 255, .07) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+.cc-ring::after {                       /* weicher Schein in Ringfarbe */
+  content: ""; position: absolute; inset: 8px; border-radius: 50%;
+  background: var(--tca-cc-ring); opacity: .12; filter: blur(8px);
+}
+.cc-gauge__text { min-width: 0; }
+.cc-gauge__label { font-size: .78rem; color: var(--tca-cc-muted); font-weight: 500; }
+.cc-gauge__value {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-top: 2px;
+  font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.cc-gauge__value small { font-size: .78rem; font-weight: 400; color: var(--tca-cc-faint); }
+
+/* 8d. Bento: Konsole links, Verbindung + Aktivität rechts */
+.cc-bento { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.cc-bento__main { flex: 2 1 560px; min-width: 0; display: flex; }
+.cc-bento__side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cc-bento__main > .cc-panel { flex: 1; display: flex; flex-direction: column; }
+
+.cc-panel { padding: 0 !important; overflow: hidden; }
+.cc-panel__head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 18px; border-bottom: 1px solid var(--tca-cc-border);
+  font-size: .86rem; font-weight: 600;
+}
+.cc-panel__head i { color: var(--tca-cc-faint); font-size: .82rem; }
+.cc-panel__head .cc-right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--tca-cc-muted); font-size: .8rem; }
+.cc-panel__body { padding: 14px 18px 16px; }
+.cc-panel__body .mud-paper,
+.cc-panel__body .mud-card { background-color: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+
+.cc-console { flex: 1; height: 460px; min-height: 460px; min-width: 0; overflow: hidden; background: rgba(0, 0, 0, .3); }
+.cc-console .mud-paper { border-radius: 0 !important; }
+
+/* Verbindungskarte */
+.cc-conn { display: grid; gap: 10px; }
+.cc-conn__row:has(.cc-conn__v:empty),
+.cc-conn__row:has(.cc-conn__v > :only-child:empty) { display: none; }
+.cc-conn__row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--tca-cc-border);
+}
+.cc-conn__k { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--tca-cc-faint); width: 44px; flex: 0 0 auto; }
+.cc-conn__v { min-width: 0; flex: 1; font-family: var(--tca-cc-mono); font-size: .82rem; color: var(--tca-cc-text); overflow: hidden; text-overflow: ellipsis; }
+.cc-connect {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; margin-top: 4px; border-radius: 12px;
+  background: var(--tca-cc-grad); color: #0b0b12 !important; font-weight: 600; font-size: .9rem;
+  text-decoration: none; transition: filter .15s;
+}
+.cc-connect:hover { filter: brightness(1.08); }
+
+/* --------------------------------------------------------------------------
+   9. Dashboard-Kopf (Page.Dashboard): flach, ohne Kasten
+   -------------------------------------------------------------------------- */
+.cc-page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  margin: 4px 0 24px;
+}
+.cc-page-head h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.025em; margin: 0 0 4px; }
+.cc-page-head p { margin: 0; color: var(--tca-cc-muted); font-size: .92rem; }
+
+/* --------------------------------------------------------------------------
+   9b. Fortschrittsbalken (überall) und Dashboard-Serverkachel
+   -------------------------------------------------------------------------- */
+/* Neutrale Spur statt eingefärbter Spur, Balkenfarbe zeigt die Last */
+.mud-progress-linear {
+  height: 6px !important; border-radius: 99px !important; overflow: hidden;
+  background-color: rgba(255, 255, 255, .07) !important;
+}
+.mud-progress-linear::before,
+.mud-progress-linear .mud-progress-linear-dashed { display: none !important; }
+.mud-progress-linear .mud-progress-linear-bars { border-radius: inherit; }
+.mud-progress-linear .mud-progress-linear-bar { border-radius: inherit; background: var(--tca-cc-grad) !important; transition: transform .6s cubic-bezier(.2, .8, .2, 1) !important; }
+.mud-progress-linear-color-warning .mud-progress-linear-bar { background: linear-gradient(90deg, #f59e0b, #fbbf24) !important; }
+.mud-progress-linear-color-error   .mud-progress-linear-bar { background: linear-gradient(90deg, #ef4444, #fb7185) !important; box-shadow: 0 0 10px rgba(248, 113, 113, .5); }
+
+/* Dashboard (html[data-tca-page="Dashboard"]) */
+html[data-tca-page="Dashboard"] .mud-main-content .mud-typography-caption { color: var(--tca-cc-muted); font-variant-numeric: tabular-nums; }
+/* Kernliste kompakt */
+html[data-tca-page="Dashboard"] .mud-paper.pa-3 > [role="group"] > [role="group"].flex-column { gap: 7px !important; margin-top: 8px; }
+html[data-tca-page="Dashboard"] .mud-paper.pa-3 [role="group"].flex-row:has(> .mud-progress-linear) { gap: 8px !important; }
+html[data-tca-page="Dashboard"] .mud-paper.pa-3 [role="group"].flex-row > .mud-typography-caption:first-child { min-width: 44px !important; color: var(--tca-cc-faint); }
+/* Große Prozentwerte: hell und ruhig, der Balken zeigt den Status */
+html[data-tca-page="Dashboard"] .mud-main-content .mud-success-text:not(.mud-icon-root),
+html[data-tca-page="Dashboard"] .mud-main-content .mud-warning-text:not(.mud-icon-root),
+html[data-tca-page="Dashboard"] .mud-main-content .mud-error-text:not(.mud-icon-root) {
+  color: var(--tca-cc-text) !important; font-weight: 600 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+html[data-tca-page="Dashboard"] .mud-main-content .mud-info-text.mud-icon-root { color: var(--tca-cc-accent) !important; opacity: .9; }
+
+/* --------------------------------------------------------------------------
+   10. Footer (Shell.Footer)
+   -------------------------------------------------------------------------- */
+.cc-footer {
+  padding-left: 4px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  width: 100%; color: var(--tca-cc-faint); font-size: .78rem;
+}
+.cc-footer strong { color: var(--tca-cc-muted); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   11. Bewegung (minimal)
+   -------------------------------------------------------------------------- */
+@keyframes cc-blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
